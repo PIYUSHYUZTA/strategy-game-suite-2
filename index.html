@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Strategy Game Suite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chess Strategy Suite</h1>
+            <p class="subtitle">Three classic strategy games with advanced AI and DSA implementation</p>
+        </header>
+
+        <div id="login-screen" style="display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(26, 26, 46, 0.95); border: 2px solid #4ecdc4; border-radius: 15px; padding: 30px; z-index: 1000; min-width: 400px; backdrop-filter: blur(10px);">
+            <h2 style="text-align: center; margin-bottom: 20px; color: #fff;">Login Required</h2>
+            <form id="login-form">
+                <div style="margin-bottom: 15px;">
+                    <label for="username" style="display: block; margin-bottom: 5px; color: #fff;">Username:</label>
+                    <input type="text" id="username" required style="width: 100%; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #fff;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label for="password" style="display: block; margin-bottom: 5px; color: #fff;">Password:</label>
+                    <input type="password" id="password" required style="width: 100%; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #fff;">
+                </div>
+                <button type="submit" style="width: 100%; background: linear-gradient(45deg, #4ecdc4, #45b7d1); border: none; padding: 12px; border-radius: 25px; color: white; cursor: pointer; font-weight: 500;">Login</button>
+            </form>
+        </div>
+
+        <div class="game-selector" style="display: none;">
+            <div class="game-card" onclick="startGame('tictactoe')">
+                <h3>Tic-Tac-Toe</h3>
+                <p>Classic 3x3 or 5x5 grid game. Get three or five in a row to win!</p>
+                <button>Play Now</button>
+            </div>
+            
+            <div class="game-card" onclick="startGame('checkers')">
+                <h3>Checkers</h3>
+                <p>Simplified 6x6 board. Capture all opponent pieces to claim victory!</p>
+                <button>Play Now</button>
+            </div>
+            
+            <div class="game-card" onclick="startGame('reversi')">
+                <h3>Reversi (Othello)</h3>
+                <p>Strategic 8x8 board game. Outflank your opponent to flip their pieces!</p>
+                <button>Play Now</button>
+            </div>
+        </div>
+        
+        <div id="tictactoe-game" class="game-board">
+            <div class="board-header">
+                <h2>Tic-Tac-Toe</h2>
+                <button onclick="showGameSelection()">← Back to Games</button>
+            </div>
+            
+            <div class="board-controls">
+                <button onclick="undoMove()">↩ Undo</button>
+                <button onclick="resetGame()">🔄 New Game</button>
+                <button onclick="saveGame()">💾 Save Game</button>
+                <div class="difficulty-selector">
+                    <label>Difficulty:</label>
+                    <select id="tictactoe-difficulty" onchange="changeDifficulty(this.value)">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="status-display" id="tictactoe-status">Your turn! Play as X</div>
+            
+            <div id="tictactoe-board"></div>
+        </div>
+        
+        <div id="checkers-game" class="game-board">
+            <div class="board-header">
+                <h2>Checkers</h2>
+                <button onclick="showGameSelection()">← Back to Games</button>
+            </div>
+            
+            <div class="board-controls">
+                <button onclick="undoMove()">↩ Undo</button>
+                <button onclick="resetGame()">🔄 New Game</button>
+                <button onclick="saveGame()">💾 Save Game</button>
+                <div class="difficulty-selector">
+                    <label>Difficulty:</label>
+                    <select id="checkers-difficulty" onchange="changeDifficulty(this.value)">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="status-display" id="checkers-status">Your turn! Red pieces</div>
+            
+            <div id="checkers-board"></div>
+        </div>
+        
+        <div id="reversi-game" class="game-board">
+            <div class="board-header">
+                <h2>Reversi</h2>
+                <button onclick="showGameSelection()">← Back to Games</button>
+            </div>
+            
+            <div class="board-controls">
+                <button onclick="undoMove()">↩ Undo</button>
+                <button onclick="resetGame()">🔄 New Game</button>
+                <button onclick="saveGame()">💾 Save Game</button>
+                <div class="difficulty-selector">
+                    <label>Difficulty:</label>
+                    <select id="reversi-difficulty" onchange="changeDifficulty(this.value)">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="status-display" id="reversi-status">Your turn! Black pieces</div>
+            
+            <div id="reversi-board"></div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <button onclick="showAdminPanel()" class="secondary">Admin Panel</button>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="admin-panel" id="admin-panel">
+        <h2 style="text-align: center; margin-bottom: 20px;">Admin Panel</h2>
+        <div class="user-stats">
+            <h3>User Statistics</h3>
+            <p>Total Games Played: <span id="total-games">0</span></p>
+            <p>Wins: <span id="wins">0</span> | Losses: <span id="losses">0</span> | Draws: <span id="draws">0</span></p>
+        </div>
+        
+        <div class="admin-actions">
+            <button onclick="setGlobalDifficulty()">Set Global Difficulty</button>
+            <button onclick="viewAllStats()">View All Statistics</button>
+            <button onclick="resetAllData()">Reset All Data</button>
+            <button onclick="hideAdminPanel()" class="secondary">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
