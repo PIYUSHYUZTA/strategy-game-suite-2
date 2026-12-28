@@ -60,6 +60,10 @@ The sign-in is only a demo. It runs entirely in your browser and doesn't protect
 - Smarter opponents for Checkers and Reversi, which currently pick a random legal move at every level
 - A button to reopen a saved game. **Save Game** already stores the position in the browser
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Start with an [issue](https://github.com/PIYUSHYUZTA/strategy-game-suite-2/issues), or read [how to contribute](https://github.com/PIYUSHYUZTA/.github/blob/main/CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE). You can use, change and share the code, as long as you keep the license text with it.
