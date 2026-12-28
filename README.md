@@ -19,9 +19,9 @@ Three classic board games in one page, written in plain JavaScript with no libra
 
 ## Screenshot
 
-![Strategy Game Suite screenshot](docs/screenshot.png)
+![Tic-Tac-Toe on the Hard level, with X in two corners and the computer's O in the center and at the top](docs/screenshot.jpg)
 
-<!-- Placeholder image: replace docs/screenshot.png with a real screenshot and keep the same file name. -->
+On Hard, the computer uses the minimax algorithm to look ahead to the end of the game before every move.
 
 ## Quick start
 
