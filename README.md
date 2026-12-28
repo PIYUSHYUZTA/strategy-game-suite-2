@@ -60,6 +60,10 @@ The sign-in is only a demo. It runs entirely in your browser and doesn't protect
 - Smarter opponents for Checkers and Reversi, which currently pick a random legal move at every level
 - A button to reopen a saved game. **Save Game** already stores the position in the browser
 
+## License
+
+[MIT](LICENSE). You can use, change and share the code, as long as you keep the license text with it.
+
 ## Author
 
 Piyush Nawani · [GitHub](https://github.com/PIYUSHYUZTA) · [LinkedIn](https://www.linkedin.com/in/piyush-nawani-b60030249)
